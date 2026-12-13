@@ -1,0 +1,25 @@
+# Render Blueprint for the API. Values marked "sync: false" are typed in the
+# Render dashboard, never stored in this file.
+services:
+  - type: web
+    name: bisu-chain-guard-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: CHAIN_ID, value: "11155111" }
+      - { key: NETWORK_NAME, value: sepolia }
+      - { key: CORS_ORIGIN, sync: false }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_SECRET_KEY, sync: false }
+      - { key: DATABASE_URL, sync: false }
+      - { key: DATABASE_CA_CERT, sync: false }
+      - { key: RPC_URL, sync: false }
+      - { key: CONTRACT_ADDRESS, sync: false }
+      - { key: REGISTRAR_PRIVATE_KEY, sync: false }

@@ -1,0 +1,8 @@
+{
+  "name": "bisu-chain-guard",
+  "private": true,
+  "scripts": {
+    "frontend": "node scripts/serve-frontend.js",
+    "test": "node --test"
+  }
+}
