@@ -2,7 +2,7 @@
 // because Row Level Security protects the data. NEVER put the secret key or a
 // wallet private key here.
 // After deploying the backend, put its address here, ending in /api.
-const productionApi = 'https://YOUR-BACKEND.onrender.com/api';
+const productionApi = 'https://bisu-chain-guard-api.onrender.com/api';
 
 export const config = {
   supabaseUrl: 'https://hglnozfztlottfkpgqof.supabase.co',
