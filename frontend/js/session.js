@@ -14,7 +14,12 @@ function client() {
   return clientPromise;
 }
 
+// Visitors with no saved session see the page without waiting for the library.
+const hasStoredSession = () => Object.keys(window.sessionStorage)
+  .some((key) => key.startsWith('sb-') && key.endsWith('-auth-token'));
+
 export async function getToken() {
+  if (!demoMode && !hasStoredSession()) return null;
   if (demoMode) return null;
   const { data } = await (await client()).auth.getSession();
   return data.session?.access_token || null;

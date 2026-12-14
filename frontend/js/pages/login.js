@@ -1,5 +1,5 @@
 import { config, demoMode } from '../config.js';
-import { h, icon } from '../lib/dom.js';
+import { h, logo } from '../lib/dom.js';
 import { button, card, field, validate } from '../lib/ui.js';
 import { demoSignIn, signIn } from '../session.js';
 
@@ -43,7 +43,7 @@ export default function login(onSignedIn) {
   }
 
   return h('div', { class: 'login' },
-    h('aside', {}, icon('shield'), h('h1', {}, 'BISU Chain-Guard'),
+    h('aside', {}, logo('login-logo', true), h('h1', {}, 'BISU Chain-Guard'),
       h('p', {}, 'Prohibited items confiscation recording and monitoring for Bohol Island State University.')),
-    h('section', {}, demoMode && h('p', { class: 'banner' }, 'SAMPLE DATA: demo mode. These are not real BISU records.'), panel));
+    h('section', {}, h('a', { class: 'back', href: '#/' }, 'Back to home'), demoMode && h('p', { class: 'banner' }, 'SAMPLE DATA: demo mode. These are not real BISU records.'), panel));
 }

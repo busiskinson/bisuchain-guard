@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..', 'frontend');
 const port = Number(process.env.PORT) || 5500;
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png' };
 
 http.createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
@@ -20,6 +20,6 @@ http.createServer((req, res) => {
   }
   fs.readFile(file, (error, data) => {
     if (error) { res.writeHead(404).end('Not found'); return; }
-    res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store' }).end(data);
+    res.writeHead(200, { 'Content-Type': type.startsWith('image/') ? type : `${type}; charset=utf-8`, 'Cache-Control': 'no-store' }).end(data);
   });
 }).listen(port, '127.0.0.1', () => console.log(`Frontend: http://localhost:${port}`));

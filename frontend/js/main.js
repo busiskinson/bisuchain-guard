@@ -2,13 +2,15 @@
 // real permission checks are in the API and the database.
 import { api } from './api.js';
 import { demoMode } from './config.js';
-import { h, icon } from './lib/dom.js';
+import { h, icon, logo } from './lib/dom.js';
+import { publicScreen } from './lib/route.js';
 import { button, card, pageHead, toast } from './lib/ui.js';
 import { demoRole, getToken, signOut } from './session.js';
 import audit from './pages/audit.js';
 import dashboard from './pages/dashboard.js';
 import history from './pages/history.js';
 import incident from './pages/incident.js';
+import landing from './pages/landing.js';
 import login from './pages/login.js';
 import record from './pages/record.js';
 import reports from './pages/reports.js';
@@ -66,7 +68,7 @@ function shell(activeName) {
   root.append(
     h('button', { class: 'skip', onClick: () => content.focus() }, 'Skip to content'),
     h('aside', { class: 'sidebar' },
-      h('div', { class: 'brand' }, icon('shield'),
+      h('div', { class: 'brand' }, logo(),
         h('div', {}, h('strong', {}, 'BISU Chain-Guard'), h('span', {}, 'Confiscation records'))),
       nav),
     h('button', { class: 'scrim', 'aria-label': 'Close menu', onClick: close }),
@@ -103,8 +105,10 @@ async function render() {
   if (current !== renderCount) return;
 
   if (!user) {
-    document.title = 'Sign in - BISU Chain-Guard';
-    app.replaceChildren(login(() => { location.hash = '#/'; render(); }));
+    const screen = publicScreen(route.name);
+    document.title = screen === 'login' ? 'Sign in - BISU Chain-Guard' : 'BISU Chain-Guard: confiscation records you can verify';
+    app.replaceChildren(screen === 'login' ? login(() => { location.hash = '#/'; render(); }) : landing());
+    window.scrollTo(0, 0);
     return;
   }
 

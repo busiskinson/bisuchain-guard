@@ -30,7 +30,21 @@ const ICONS = {
   check: 'M5 12.5l4.5 4.5L19 7',
   alert: 'M12 4l9 16H3z M12 10v4 M12 17h.01',
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2',
+  cloud: 'M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z',
+  cube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9',
+  lock: 'M6 11h12v10H6z M8 11V8a4 4 0 0 1 8 0v3',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4',
+  camera: 'M4 8h3l2-3h6l2 3h3v11H4z M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  arrow: 'M5 12h14 M13 6l6 6-6 6',
 };
+
+// The project logo. Small places use the 160 px file, large ones the 512 px file.
+export function logo(className = 'logo', large = false) {
+  return h('img', {
+    class: className, src: large ? 'img/logo-512.webp' : 'img/logo-160.webp',
+    alt: 'BISU Chain-Guard logo', width: large ? 512 : 160, height: large ? 512 : 160, decoding: 'async',
+  });
+}
 
 export function icon(name) {
   const ns = 'http://www.w3.org/2000/svg';
